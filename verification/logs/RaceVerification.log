@@ -1,0 +1,8 @@
+42
+7
+(1, 1)
+(1, 1)
+true
+true
+'OldestOpen.Khawwam.RaceVerification.cube_entry_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.RaceVerification.two_entry_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

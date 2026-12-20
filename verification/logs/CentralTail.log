@@ -1,0 +1,6 @@
+'OldestOpen.Khawwam.CentralTail.exists_budget_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.CentralTail.cutoff_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.CentralTail.geometric_tail_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.CentralTail.cutoff_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+7
+24

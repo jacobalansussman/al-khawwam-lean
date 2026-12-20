@@ -1,0 +1,8 @@
+KhawwamSixth.lean:44:10: warning: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OldestOpen.Khawwam.Abel.core_free' depends on axioms: [propext, Classical.choice, Quot.sound]

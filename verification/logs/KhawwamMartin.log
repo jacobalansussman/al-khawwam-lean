@@ -1,0 +1,23 @@
+KhawwamMartin.lean:36:22: warning: This simp argument is unused:
+  coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, coeff_sub, coeff_X_pow, coeff_X, coeff_add, coeff_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KhawwamMartin.lean:36:46: warning: This simp argument is unused:
+  coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_add, coeff_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KhawwamMartin.lean:59:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+KhawwamMartin.lean:67:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'OldestOpen.Khawwam.Martin.trace_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Martin.corollary22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Martin.corollary22_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

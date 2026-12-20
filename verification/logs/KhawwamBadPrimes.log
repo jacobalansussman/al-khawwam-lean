@@ -1,0 +1,8 @@
+KhawwamBadPrimes.lean:18:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+KhawwamBadPrimes.lean:33:2: warning: Try `simp at h'` instead of `simpa using h'`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'OldestOpen.Khawwam.Abel.mordell_local_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.match_at_three_neg432' depends on axioms: [propext, Classical.choice, Quot.sound]

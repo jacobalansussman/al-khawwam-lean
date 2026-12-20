@@ -1,0 +1,10 @@
+'OldestOpen.Khawwam.officialAnalyticRankInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.officialCompatibleL_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.officialLFunction_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.officialPointRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.decideCubeSquareRationalFromOfficialStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OldestOpen.Khawwam.decideTwoCubesRationalFromOfficialStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

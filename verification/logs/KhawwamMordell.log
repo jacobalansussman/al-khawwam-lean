@@ -1,0 +1,2 @@
+OldestOpen.Khawwam.Abel.prop21_for_mordell [Sys.Euler] : Prop21ForMordell
+'OldestOpen.Khawwam.Abel.prop21_for_mordell' depends on axioms: [propext, Classical.choice, Quot.sound]

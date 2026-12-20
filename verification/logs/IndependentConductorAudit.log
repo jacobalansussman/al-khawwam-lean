@@ -1,0 +1,57 @@
+OldestOpen.Khawwam.Orbit.sharp_cap {N : ℕ} [NeZero N] {f : OAI.NumberTheory.RankCircuits.XL.Classic.Music}
+  {A : OAI.NumberTheory.RankCircuits.XL.Classic.Atlas} [OAI.NumberTheory.RankCircuits.XL.Sys.Euler] (ha : A.Pervasive)
+  (hf : OAI.NumberTheory.RankCircuits.XL.Classic.Music.Lead A N f) (hn : f ≠ 0) (p : ℕ) (hp : Nat.Prime p) :
+  N.factorization p ≤ OldestOpen.Khawwam.Martin.cap p
+OldestOpen.Khawwam.Orbit.proposition21 {N : ℕ} [NeZero N] {f : OAI.NumberTheory.RankCircuits.XL.Classic.Music}
+  {A : OAI.NumberTheory.RankCircuits.XL.Classic.Atlas} [OAI.NumberTheory.RankCircuits.XL.Sys.Euler] (ha : A.Pervasive)
+  (hf : OAI.NumberTheory.RankCircuits.XL.Classic.Music.Lead A N f) (hn : f ≠ 0) (p : ℕ) (hp : Nat.Prime p)
+  (h : OldestOpen.Khawwam.Martin.threshold p ≤ N.factorization p) :
+  ∃ z,
+    IsPrimitiveRoot z (p ^ OldestOpen.Khawwam.Martin.depth p (N.factorization p)) ∧
+      z + z⁻¹ ∈
+        OldestOpen.Khawwam.Martin.coeffField fun n =>
+          (OAI.NumberTheory.RankCircuits.XL.Classic.Music.note n) f /
+            (OAI.NumberTheory.RankCircuits.XL.Classic.Music.note 1) f
+OldestOpen.Khawwam.Abel.prop21_for_mordell [OAI.NumberTheory.RankCircuits.XL.Sys.Euler] :
+  OldestOpen.Khawwam.Abel.Prop21ForMordell
+OldestOpen.Khawwam.Abel.all_local (B : ℤ) (hn : B ≠ 0) :
+  OldestOpen.Khawwam.Abel.LocalMatch B (OldestOpen.Khawwam.Abel.mordell B ℚ)
+OldestOpen.Khawwam.Abel.bounded_from_orbit [OAI.NumberTheory.RankCircuits.XL.Sys.Euler] {B : ℤ} (hn : B ≠ 0)
+  {A : OAI.NumberTheory.RankCircuits.XL.Classic.Atlas}
+  (hm : OldestOpen.Khawwam.Abel.Matches (OldestOpen.Khawwam.Abel.mordell B ℚ) A) (ha : A.Pervasive) (hs : A.Strong) :
+  ∃ N ≤ OldestOpen.Khawwam.Abel.broadBound B, A.StrongAt N
+OldestOpen.Khawwam.Abel.via26_correct [OAI.NumberTheory.RankCircuits.XL.Sys.Euler]
+  (main : OAI.NumberTheory.BSD.MainStatement) (atlas : OldestOpen.Khawwam.Abel.AtlasInput) (n : ℚ) (hn : 0 < n) :
+  OldestOpen.Khawwam.RaceVerification.cubeYes (OldestOpen.Khawwam.Abel.via26 main atlas n hn) = true ↔
+    ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 2 = n
+OldestOpen.Khawwam.Abel.via27_correct [OAI.NumberTheory.RankCircuits.XL.Sys.Euler]
+  (main : OAI.NumberTheory.BSD.MainStatement) (atlas : OldestOpen.Khawwam.Abel.AtlasInput) (n : ℚ) (hn : 0 < n) :
+  OldestOpen.Khawwam.RaceVerification.twoYes (OldestOpen.Khawwam.Abel.via27 main atlas n hn) = true ↔
+    ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 3 = n
+def OldestOpen.Khawwam.Abel.AtlasInput : Prop :=
+∀ (B : ℤ), B ≠ 0 → ∃ A, OldestOpen.Khawwam.Abel.Matches (OldestOpen.Khawwam.Abel.mordell B ℚ) A ∧ A.Pervasive ∧ A.Strong
+class OAI.NumberTheory.RankCircuits.XL.Sys.Euler : Prop
+number of parameters: 0
+fields:
+  OAI.NumberTheory.RankCircuits.XL.Sys.Euler.clause : ∀ {p : Nat.Primes}
+      {V : OAI.NumberTheory.RankCircuits.XL.Gal.GRep p}
+      {x :
+        OAI.NumberTheory.RankCircuits.XL.North.QL p →ₗ[ℤ_[↑p]]
+          OAI.NumberTheory.RankCircuits.XL.Auto.Symb (OAI.NumberTheory.RankCircuits.XL.Auto.Divs p)},
+      OAI.NumberTheory.RankCircuits.XL.Sys.Plays V x →
+        ∀ (q : Nat.Primes), q ≠ p → OAI.NumberTheory.RankCircuits.XL.Sys.Clause V x q
+constructor:
+  OAI.NumberTheory.RankCircuits.XL.Sys.Euler.mk
+    (clause :
+      ∀ {p : Nat.Primes} {V : OAI.NumberTheory.RankCircuits.XL.Gal.GRep p}
+        {x :
+          OAI.NumberTheory.RankCircuits.XL.North.QL p →ₗ[ℤ_[↑p]]
+            OAI.NumberTheory.RankCircuits.XL.Auto.Symb (OAI.NumberTheory.RankCircuits.XL.Auto.Divs p)},
+        OAI.NumberTheory.RankCircuits.XL.Sys.Plays V x →
+          ∀ (q : Nat.Primes), q ≠ p → OAI.NumberTheory.RankCircuits.XL.Sys.Clause V x q) :
+    OAI.NumberTheory.RankCircuits.XL.Sys.Euler
+'OldestOpen.Khawwam.Orbit.sharp_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.all_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.bounded_from_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.via26_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.via27_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

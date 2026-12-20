@@ -1,0 +1,10 @@
+[
+  {
+    "module": "KhawwamIntegrated",
+    "exit": 1
+  },
+  {
+    "module": "KhawwamBSD",
+    "exit": 1
+  }
+]

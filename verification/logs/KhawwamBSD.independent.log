@@ -1,0 +1,18 @@
+KhawwamBSD.lean:1:0: error: unknown module prefix 'KhawwamIntegrated'
+
+No directory 'KhawwamIntegrated' or file 'KhawwamIntegrated.olean' in the search path entries:
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]
+[REDACTED_PATH]

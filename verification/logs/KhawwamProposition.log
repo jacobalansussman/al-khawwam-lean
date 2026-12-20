@@ -1,0 +1,7 @@
+OldestOpen.Khawwam.Orbit.proposition21 {N : ℕ} [NeZero N] {f : Music} {A : Atlas} [Sys.Euler] (ha : A.Pervasive)
+  (hf : Music.Lead A N f) (hn : f ≠ 0) (p : ℕ) (hp : Nat.Prime p) (h : threshold p ≤ N.factorization p) :
+  ∃ z,
+    IsPrimitiveRoot z (p ^ depth p (N.factorization p)) ∧
+      z + z⁻¹ ∈ coeffField fun n => (Music.note n) f / (Music.note 1) f
+'OldestOpen.Khawwam.Orbit.sharp_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Orbit.proposition21' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'OldestOpen.Khawwam.race_has_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.raceDecide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.rankZeroSemiTestFromOfficial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.decideCubeSquareRationalFromNonzeroProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.decideTwoCubesRationalFromNonzeroProbe' depends on axioms: [propext, Classical.choice, Quot.sound]

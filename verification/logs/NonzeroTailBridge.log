@@ -1,0 +1,3 @@
+'OldestOpen.Khawwam.enclosuresOfGeometricSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.probeOfGeometricSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.geometricProbe_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

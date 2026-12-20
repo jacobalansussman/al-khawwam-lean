@@ -1,0 +1,11 @@
+KhawwamMartinCases.lean:49:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+KhawwamMartinCases.lean:53:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+KhawwamMartinCases.lean:57:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'OldestOpen.Khawwam.Martin.corollary22_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Martin.field_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

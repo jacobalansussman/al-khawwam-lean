@@ -1,0 +1,2 @@
+KhawwamEuler.lean:120:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+KhawwamEuler.lean:120:36: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

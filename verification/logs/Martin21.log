@@ -1,0 +1,135 @@
+'OldestOpen.Khawwam.Orbit.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Orbit.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Orbit.diagonal_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin21.lean:370:80: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'OldestOpen.Khawwam.Orbit.square_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin21.lean:517:18: warning: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Martin21.lean:531:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Martin21.lean:531:40: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OldestOpen.Khawwam.Orbit.order_from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin21.lean:777:0: warning: automatically included section variable(s) unused in theorem `OldestOpen.Khawwam.Orbit.eigen_nat`:
+  [NeZero D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'OldestOpen.Khawwam.Orbit.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin21.lean:876:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Martin21.lean:877:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Martin21.lean:878:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'OldestOpen.Khawwam.Orbit.cubic_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Orbit.conductor_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin21.lean:989:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:991:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:993:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:995:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:1005:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:1339:0: warning: automatically included section variable(s) unused in theorem `OldestOpen.Khawwam.Orbit.width_shift`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Martin21.lean:1448:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Martin21.lean:1484:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Martin21.lean:1485:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'OldestOpen.Khawwam.Orbit.Two.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin21.lean:1581:22: warning: This simp argument is unused:
+  coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, coeff_sub, coeff_X_pow, coeff_X, coeff_add, coeff_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Martin21.lean:1581:46: warning: This simp argument is unused:
+  coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_add, coeff_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Martin21.lean:1604:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:1612:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'OldestOpen.Khawwam.Martin.trace_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Martin.corollary22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Martin.corollary22_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin21.lean:1693:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:1697:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Martin21.lean:1701:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'OldestOpen.Khawwam.Martin.corollary22_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Martin.field_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+OldestOpen.Khawwam.Orbit.proposition21 {N : ℕ} [NeZero N] {f : Music} {A : Atlas} [Sys.Euler] (ha : A.Pervasive)
+  (hf : Music.Lead A N f) (hn : f ≠ 0) (p : ℕ) (hp : Nat.Prime p) (h : threshold p ≤ N.factorization p) :
+  ∃ z,
+    IsPrimitiveRoot z (p ^ depth p (N.factorization p)) ∧
+      z + z⁻¹ ∈ coeffField fun n => (Music.note n) f / (Music.note 1) f
+'OldestOpen.Khawwam.Orbit.sharp_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Orbit.proposition21' depends on axioms: [propext, Classical.choice, Quot.sound]
+OldestOpen.Khawwam.Abel.prop21_for_mordell [Sys.Euler] : Prop21ForMordell
+'OldestOpen.Khawwam.Abel.prop21_for_mordell' depends on axioms: [propext, Classical.choice, Quot.sound]

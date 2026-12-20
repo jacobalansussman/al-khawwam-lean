@@ -1,0 +1,17 @@
+{
+  "coda_count": 1367,
+  "weak_count": 14694,
+  "radcom_count": 14599,
+  "coda_in_weak": true,
+  "coda_in_radcom": true,
+  "coda_outside_weak": [],
+  "weak_route": [
+    "OAI.NumberTheory.BSD.WeakBSD",
+    "OAI.NumberTheory.RankCircuits.LT.Coda"
+  ],
+  "radcom_route": [
+    "OAI.NumberTheory.BSD.RADCOM",
+    "OAI.NumberTheory.EllipticRank",
+    "OAI.NumberTheory.RankCircuits.LT.Coda"
+  ]
+}

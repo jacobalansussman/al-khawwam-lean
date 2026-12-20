@@ -1,0 +1,15 @@
+KhawwamBridge.lean:19:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OldestOpen.Khawwam.Abel.via26_correct [Sys.Euler] (main : OAI.NumberTheory.BSD.MainStatement) (atlas : AtlasInput)
+  (n : ℚ) (hn : 0 < n) : cubeYes (via26 main atlas n hn) = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 2 = n
+OldestOpen.Khawwam.Abel.via27_correct [Sys.Euler] (main : OAI.NumberTheory.BSD.MainStatement) (atlas : AtlasInput)
+  (n : ℚ) (hn : 0 < n) : twoYes (via27 main atlas n hn) = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 3 = n
+'OldestOpen.Khawwam.Abel.valid_from_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.via26_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.via27_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
