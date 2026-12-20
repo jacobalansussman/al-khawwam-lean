@@ -1,44 +1,45 @@
 {
-  "timestamp_utc": "2026-12-20T22:05:00Z",
-  "verification_kind": "ordinary Lean 4.34.1 compilation and axiom audit (not official Landlock Comparator)",
+  "timestamp_utc": "2026-12-20T23:29:22Z",
+  "verification_kind": "exact unmodified-source Lean 4.34.1 compilation, axiom audit, and leanchecker on WeakBSD (Landlock Comparator in progress)",
   "lean_toolchain": "leanprover/lean4:v4.34.1",
   "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
   "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
   "upstream_oai_commit": "82134501e62799757b9ca899d24403885c3dd1bf",
+  "host_environment": "x86_64 Linux 7.3.6-17-omarchy, vm.max_map_count=1048576",
   "oai_targets_built": [
     "OAI.NumberTheory.RankCircuits.LT.Coda",
     "OAI.NumberTheory.BSD.RADCOM",
     "OAI.NumberTheory.BSD.WeakBSD"
   ],
+  "oai_lake_jobs_up_to_date": 23635,
+  "oai_leanchecker_weakbsd_rc": 0,
+  "exact_source_check": "All 72 exact, byte-for-byte unmodified committed .lean modules (69 local plan.json modules excluding standalone duplicate Martin21, plus KhawwamIntegrated, KhawwamBSD, and FinalIntegrationAudit) compiled with exit code 0 in 647.1s (zero module-mode wrapper edits; SOURCE_SHA256SUMS 100% verified).",
   "local_modules_compiled": 69,
   "integration_modules_compiled": [
     "KhawwamIntegrated",
     "KhawwamBSD",
-    "FinalIntegrationAudit",
-    "FinalIntegrationFixtures"
+    "FinalIntegrationAudit"
   ],
-  "module_mode_note": "To avoid mmap exhaustion against Linux default vm.max_map_count=65530 when loading 23,600+ OAI .olean.private files in legacy non-module mode, the 69 local modules plus KhawwamIntegrated/KhawwamBSD/FinalIntegrationAudit/FinalIntegrationFixtures were compiled in Lean 4.34.1 module mode (prepending `module`, `public import` / `meta import`, and `@[expose] public section` with zero changes to any definition, theorem statement, or proof body). OAI.NumberTheory.BSD.RADCOM is imported privately in KhawwamBSD.",
   "audited_declarations": {
     "WeierstrassCurve.Affine.Rat.weakBSD": ["propext", "Classical.choice", "Quot.sound"],
     "OAI.NumberTheory.BSD.RADCOM.main": ["propext", "Classical.choice", "Quot.sound"],
     "OAI.NumberTheory.RankCircuits.LT.modularity": ["propext", "Classical.choice", "Quot.sound"],
     "OldestOpen.Khawwam.Abel.atlas_input": ["propext", "Classical.choice", "Quot.sound"],
     "OldestOpen.Khawwam.Abel.answer26_correct": ["propext", "Classical.choice", "Quot.sound"],
-    "OldestOpen.Khawwam.Abel.answer27_correct": ["propext", "Classical.choice", "Quot.sound"],
-    "OldestOpen.Khawwam.Abel.smoke_answer26_3_8": ["propext", "Classical.choice", "Quot.sound"],
-    "OldestOpen.Khawwam.Abel.smoke_answer27_1_4": ["propext", "Classical.choice", "Quot.sound"]
+    "OldestOpen.Khawwam.Abel.answer27_correct": ["propext", "Classical.choice", "Quot.sound"]
   },
-  "static_hygiene_scan": "0 code occurrences of sorry, admit, axiom, unsafe, implemented_by, or native_decide across all local sources",
-  "runtime_erasure_check": "Generated C for KhawwamBSD confirms answer26 and answer27 erase OAI.NumberTheory.BSD.RADCOM.main completely and call only via26/cubeYes and via27/twoYes.",
-  "remaining_host_limits": [
-    "Official Landlock/systemd Comparator was not run (Colab kernel returns ENOSYS for Landlock).",
-    "Interpreter #eval in FinalIntegrationSmoke.lean hits vm.max_map_count=65530 when loading transitive OAI .ir files; theorem-level fixtures smoke_answer26_3_8 and smoke_answer27_1_4 passed in FinalIntegrationFixtures.lean."
+  "static_hygiene_scan": "0 code occurrences of sorry, admit, axiom, unsafe, implemented_by, or native_decide across all 82 local .lean files",
+  "computability_note": "Lean compiles answer26, answer27, and the runtime path without noncomputable; no internal ComputablePred theorem is proved.",
+  "remaining_limits": [
+    "Upstream ships ComparatorChallenges/BSD.json only for WeierstrassCurve.Affine.Rat.weakBSD (not OAI.NumberTheory.BSD.MainStatement), and no Comparator challenge for KhawwamBSD has completed yet (Landlock + systemd-run Comparator on BSD.json is currently running on Linux 7.3.6 / LANDLOCK_ABI=11).",
+    "FinalIntegrationSmoke.lean loads without mmap failure at vm.max_map_count=1048576, but bytecode #eval is slow because each stage k of raceDecide evaluates the O(D) Mellin probe before reaching the witness index; the decision procedure has not yet been run end to end and no complexity bound is proved.",
+    "Upstream openai/math formalization review status is currently 'unchecked' and not yet peer-reviewed."
   ],
   "logs": [
+    "verification/logs/KhawwamBridge.log",
     "verification/logs/KhawwamIntegrated.log",
     "verification/logs/KhawwamBSD.log",
     "verification/logs/FinalIntegrationAudit.log",
-    "verification/logs/FinalIntegrationFixtures.log",
     "verification/logs/OAI_WeakBSD_Audit.log"
   ]
 }

@@ -1,4 +1,0 @@
-smoke_answer26_3_8 : answer26 (3 / 8) smoke_answer26_3_8._proof_1 = true
-smoke_answer27_1_4 : answer27 (1 / 4) smoke_answer27_1_4._proof_1 = true
-'smoke_answer26_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
-'smoke_answer27_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
