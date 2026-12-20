@@ -96,7 +96,19 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 - `verification/source-status.json` records current per-module statuses
   (`KhawwamIntegrated`, `KhawwamBSD`, and `FinalIntegrationAudit` verified
   `EXIT 0`; `FinalIntegrationSmoke` not run end to end).
+- Most files in `verification/logs/` (176 of 228) are 0 bytes, which is normal
+  for silent successful Lean compilations with no `#check` or `#print` output;
+  see `verification/results.json` for every recorded exit code.
 - `integration/` preserves the sanitized source lock, dependency route, and
   historical pre-integration preflight snapshot.
 - `Martin21.lean` duplicates declarations from the modular `KhawwamMartin*`
   files and should only be checked in its own separate invocation.
+
+## Licensing and vendored upstream files
+
+- **Our files:** Licensed under the Apache License, Version 2.0 ([`LICENSE`](LICENSE)).
+- **Vendored upstream files:** The 151 files under `OAI/` (listed with SHA-256
+  hashes in `verification/OAI-bridge.sha256`) are vendored unmodified from
+  `openai/math` (`82134501e62799757b9ca899d24403885c3dd1bf`, matching
+  `25d68c071b4859f800ddbe07a3d51f37830104d2`) under the Apache License, Version
+  2.0 ([`LICENSE-openai-math.txt`](LICENSE-openai-math.txt)).
