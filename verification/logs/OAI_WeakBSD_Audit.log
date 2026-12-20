@@ -1,0 +1,5 @@
+WeierstrassCurve.Affine.Rat.weakBSD : ∀ (E : WeierstrassCurve.Affine.{0} ℚ) [WeierstrassCurve.IsElliptic.{0} E],
+  WeierstrassCurve.Affine.NumberField.WeakBSD.{0} E
+OAI.NumberTheory.BSD.RADCOM.main : OAI.NumberTheory.BSD.MainStatement
+'WeierstrassCurve.Affine.Rat.weakBSD' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.NumberTheory.BSD.RADCOM.main' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

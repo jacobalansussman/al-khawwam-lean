@@ -1,0 +1,12 @@
+OAI.NumberTheory.RankCircuits.LT.modularity : OAI.NumberTheory.RankCircuits.XL.Modularity
+OAI.NumberTheory.BSD.RADCOM.main : OAI.NumberTheory.BSD.MainStatement
+OldestOpen.Khawwam.Abel.atlas_input : OldestOpen.Khawwam.Abel.AtlasInput
+OldestOpen.Khawwam.Abel.answer26_correct (n : ℚ) (hn : 0 < n) :
+  OldestOpen.Khawwam.Abel.answer26 n hn = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 2 = n
+OldestOpen.Khawwam.Abel.answer27_correct (n : ℚ) (hn : 0 < n) :
+  OldestOpen.Khawwam.Abel.answer27 n hn = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 3 = n
+'OAI.NumberTheory.RankCircuits.LT.modularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.BSD.RADCOM.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.atlas_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.answer26_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.answer27_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

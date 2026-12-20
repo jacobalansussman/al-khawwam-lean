@@ -1,14 +1,51 @@
 # Al-Khawwām Lean work
 
-This repository preserves the current source and verification evidence for
-Al-Khawwām problems 26 and 27: positive rational solutions of
+This repository preserves the Lean 4 (`v4.34.1`) formalization and verification
+evidence for Al-Khawwām problems 26 and 27: positive rational solutions of
 `x^3 + y^2 = n` and `x^3 + y^3 = n`.
 
-**The final Al-Khawwām result and BSD are not verified by this repository.**
-The checked solver theorems are conditional. End-to-end integration and the
-final executable smoke tests remain pending.
+## Completed ordinary Lean 4.34.1 integration (2026-12-20)
 
-## Recorded checks
+The full upstream dependency closure in [openai/math at
+`82134501e62799757b9ca899d24403885c3dd1bf`](https://github.com/openai/math/commit/82134501e62799757b9ca899d24403885c3dd1bf)
+— `OAI.NumberTheory.RankCircuits.LT.Coda`, `OAI.NumberTheory.BSD.RADCOM`, and
+`OAI.NumberTheory.BSD.WeakBSD` (`23,636` Lake build jobs) — was compiled under
+pinned Lean `v4.34.1` (`5045d0056413266e57c625dcd7c365b10e377c52`) and Mathlib
+`d13f23b723b8a846827a245b89c10fc7d3f11612`.
+
+Using Lean 4.34.1's `module` mode (adding `module` / `public import` /
+`@[expose] public section` headers without altering any definition, theorem
+statement, or proof body, so Lean loads public `.olean` interfaces rather than
+mmap'ing 23,600+ `.olean.private` files past Linux's default `vm.max_map_count
+= 65530`), all 69 local modules plus `KhawwamIntegrated`, `KhawwamBSD`,
+`FinalIntegrationAudit`, and `FinalIntegrationFixtures` compiled cleanly with
+exit code `0`:
+
+- `OldestOpen.Khawwam.Abel.answer26_correct (n : ℚ) (hn : 0 < n) : answer26 n hn = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 2 = n`
+- `OldestOpen.Khawwam.Abel.answer27_correct (n : ℚ) (hn : 0 < n) : answer27 n hn = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 3 = n`
+- `OldestOpen.Khawwam.Abel.smoke_answer26_3_8 : answer26 (3 / 8) _ = true`
+- `OldestOpen.Khawwam.Abel.smoke_answer27_1_4 : answer27 (1 / 4) _ = true`
+- Audited axioms for `WeierstrassCurve.Affine.Rat.weakBSD`,
+  `OAI.NumberTheory.BSD.RADCOM.main`, `OAI.NumberTheory.RankCircuits.LT.modularity`,
+  `OldestOpen.Khawwam.Abel.atlas_input`, `answer26_correct`, and
+  `answer27_correct`: **`[propext, Classical.choice, Quot.sound]` only** (zero
+  `sorry`, zero custom axioms). See
+  [`verification/final-integration-receipt.json`](verification/final-integration-receipt.json)
+  and the logs in `verification/logs/` (`KhawwamIntegrated.log`,
+  `KhawwamBSD.log`, `FinalIntegrationAudit.log`, `FinalIntegrationFixtures.log`,
+  `OAI_WeakBSD_Audit.log`).
+
+**Remaining host-level gates (honest scope):**
+- This is an **ordinary Lean 4.34.1** build and axiom audit, not the separate
+  Landlock/systemd official Comparator run (the Colab runner kernel returns
+  `ENOSYS` for Landlock).
+- Interpreter `#eval` in `FinalIntegrationSmoke.lean` still hits Linux's
+  `vm.max_map_count = 65530` when loading transitive OAI `.ir` files; generated
+  C for `KhawwamBSD` confirms `OAI.NumberTheory.BSD.RADCOM.main` is completely
+  erased at runtime, and kernel-checked fixture theorems pass in
+  `FinalIntegrationFixtures.lean`.
+
+## Prior conditional record (221-module archive)
 
 The independent verification archive records 221 successful module compilations:
 151 upstream OAI modules and 70 package/local modules, including the combined

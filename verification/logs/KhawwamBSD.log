@@ -1,0 +1,6 @@
+OldestOpen.Khawwam.Abel.answer26_correct (n : ℚ) (hn : 0 < n) :
+  answer26 n hn = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 2 = n
+OldestOpen.Khawwam.Abel.answer27_correct (n : ℚ) (hn : 0 < n) :
+  answer27 n hn = true ↔ ∃ x y, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 3 = n
+'OldestOpen.Khawwam.Abel.answer26_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldestOpen.Khawwam.Abel.answer27_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

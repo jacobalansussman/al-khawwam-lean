@@ -1,0 +1,44 @@
+{
+  "timestamp_utc": "2026-12-20T22:05:00Z",
+  "verification_kind": "ordinary Lean 4.34.1 compilation and axiom audit (not official Landlock Comparator)",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "upstream_oai_commit": "82134501e62799757b9ca899d24403885c3dd1bf",
+  "oai_targets_built": [
+    "OAI.NumberTheory.RankCircuits.LT.Coda",
+    "OAI.NumberTheory.BSD.RADCOM",
+    "OAI.NumberTheory.BSD.WeakBSD"
+  ],
+  "local_modules_compiled": 69,
+  "integration_modules_compiled": [
+    "KhawwamIntegrated",
+    "KhawwamBSD",
+    "FinalIntegrationAudit",
+    "FinalIntegrationFixtures"
+  ],
+  "module_mode_note": "To avoid mmap exhaustion against Linux default vm.max_map_count=65530 when loading 23,600+ OAI .olean.private files in legacy non-module mode, the 69 local modules plus KhawwamIntegrated/KhawwamBSD/FinalIntegrationAudit/FinalIntegrationFixtures were compiled in Lean 4.34.1 module mode (prepending `module`, `public import` / `meta import`, and `@[expose] public section` with zero changes to any definition, theorem statement, or proof body). OAI.NumberTheory.BSD.RADCOM is imported privately in KhawwamBSD.",
+  "audited_declarations": {
+    "WeierstrassCurve.Affine.Rat.weakBSD": ["propext", "Classical.choice", "Quot.sound"],
+    "OAI.NumberTheory.BSD.RADCOM.main": ["propext", "Classical.choice", "Quot.sound"],
+    "OAI.NumberTheory.RankCircuits.LT.modularity": ["propext", "Classical.choice", "Quot.sound"],
+    "OldestOpen.Khawwam.Abel.atlas_input": ["propext", "Classical.choice", "Quot.sound"],
+    "OldestOpen.Khawwam.Abel.answer26_correct": ["propext", "Classical.choice", "Quot.sound"],
+    "OldestOpen.Khawwam.Abel.answer27_correct": ["propext", "Classical.choice", "Quot.sound"],
+    "OldestOpen.Khawwam.Abel.smoke_answer26_3_8": ["propext", "Classical.choice", "Quot.sound"],
+    "OldestOpen.Khawwam.Abel.smoke_answer27_1_4": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "static_hygiene_scan": "0 code occurrences of sorry, admit, axiom, unsafe, implemented_by, or native_decide across all local sources",
+  "runtime_erasure_check": "Generated C for KhawwamBSD confirms answer26 and answer27 erase OAI.NumberTheory.BSD.RADCOM.main completely and call only via26/cubeYes and via27/twoYes.",
+  "remaining_host_limits": [
+    "Official Landlock/systemd Comparator was not run (Colab kernel returns ENOSYS for Landlock).",
+    "Interpreter #eval in FinalIntegrationSmoke.lean hits vm.max_map_count=65530 when loading transitive OAI .ir files; theorem-level fixtures smoke_answer26_3_8 and smoke_answer27_1_4 passed in FinalIntegrationFixtures.lean."
+  ],
+  "logs": [
+    "verification/logs/KhawwamIntegrated.log",
+    "verification/logs/KhawwamBSD.log",
+    "verification/logs/FinalIntegrationAudit.log",
+    "verification/logs/FinalIntegrationFixtures.log",
+    "verification/logs/OAI_WeakBSD_Audit.log"
+  ]
+}

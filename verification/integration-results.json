@@ -1,10 +1,42 @@
 [
   {
+    "module": "OAI.NumberTheory.RankCircuits.LT.Coda",
+    "exit": 0,
+    "mode": "lake build (Lean v4.34.1)"
+  },
+  {
+    "module": "OAI.NumberTheory.BSD.RADCOM",
+    "exit": 0,
+    "mode": "lake build (Lean v4.34.1, 23636 jobs)"
+  },
+  {
+    "module": "OAI.NumberTheory.BSD.WeakBSD",
+    "exit": 0,
+    "mode": "lake build (Lean v4.34.1, 23636 jobs)"
+  },
+  {
     "module": "KhawwamIntegrated",
-    "exit": 1
+    "exit": 0,
+    "mode": "Lean v4.34.1 module mode"
   },
   {
     "module": "KhawwamBSD",
-    "exit": 1
+    "exit": 0,
+    "mode": "Lean v4.34.1 module mode"
+  },
+  {
+    "module": "FinalIntegrationAudit",
+    "exit": 0,
+    "mode": "Lean v4.34.1 module mode"
+  },
+  {
+    "module": "FinalIntegrationFixtures",
+    "exit": 0,
+    "mode": "Lean v4.34.1 module mode (kernel-checked fixtures)"
+  },
+  {
+    "module": "FinalIntegrationSmoke",
+    "exit": 1,
+    "mode": "blocked by Linux vm.max_map_count=65530 when #eval loads transitive OAI .ir files"
   }
 ]
