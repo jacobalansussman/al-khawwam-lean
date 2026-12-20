@@ -1,6 +1,6 @@
 # Al-Khawwām Lean work
 
-This private repository preserves the Lean 4 (`v4.34.1`) formalization and
+This repository preserves the Lean 4 (`v4.34.1`) formalization and
 verification evidence for Ibn al-Khawwām's 1277 CE Problems 26 and 27:
 deciding existence of positive rational solutions to `x^3 + y^2 = n` and
 `x^3 + y^3 = n` given `n : ℚ` with `0 < n`.
@@ -27,7 +27,7 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
   `OldestOpen.Khawwam.Abel.atlas_input`, `OldestOpen.Khawwam.Abel.answer26_correct`,
   and `OldestOpen.Khawwam.Abel.answer27_correct`:
   **`[propext, Classical.choice, Quot.sound]` only** (zero `sorry`, zero custom axioms).
-- Static hygiene scan across all 82 local `.lean` files: **0 code occurrences**
+- Static hygiene scan across all 81 local `.lean` files: **0 code occurrences**
   of `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, or `native_decide`.
 - Full exact logs: [`verification/logs/KhawwamIntegrated.log`](verification/logs/KhawwamIntegrated.log),
   [`verification/logs/KhawwamBSD.log`](verification/logs/KhawwamBSD.log),
@@ -44,8 +44,9 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
    (`ComparatorChallenges/BSD.json`, whose statement differs from
    `OAI.NumberTheory.BSD.MainStatement`); there is not yet a completed
    Comparator run for `BSD.json` or for a dedicated `KhawwamBSD` challenge
-   (a Landlock + `systemd-run` run of `ComparatorChallenges/BSD.json` is
-   currently in progress on Linux 7.3.6 / `LANDLOCK_ABI = 11`).
+   (a Landlock + `systemd-run` run of `ComparatorChallenges/BSD.json` was
+   started on 2026-12-20 on Linux 7.3.6 / `LANDLOCK_ABI = 11` and had not
+   finished when this was written).
 2. **Upstream review status:** OpenAI's `openai/math` catalog
    (`lean/formalization.yaml`) currently lists the upstream BSD formalization as
    `review: status: unchecked`, and the upstream manuscript has not yet been
@@ -96,6 +97,20 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 - `verification/source-status.json` records current per-module statuses
   (`KhawwamIntegrated`, `KhawwamBSD`, and `FinalIntegrationAudit` verified
   `EXIT 0`; `FinalIntegrationSmoke` not run end to end).
+- Of the 81 local `.lean` files, 72 were compiled in the exact-source run
+  above. The other nine are not part of that build and nothing in it imports
+  them: `Martin21.lean` (standalone duplicate, see below),
+  `IndependentConductorAudit.lean` (checked separately),
+  `FinalIntegrationSmoke.lean` (not run end to end), and six side files with
+  no recorded compile: `GlobalCoefficientAssembly.lean`, `GoodPrimeFactors.lean`,
+  `KhawwamHootCheck.lean`, `KhawwamSmoke.lean`, `KhawwamUpstream.lean`, and
+  `LocalCoefficientRecurrence.lean`.
+- `verification/integration-results.json` is the record of the first
+  integration run earlier on 2026-12-20, kept as it was written. In that run
+  the three final modules were compiled from module-mode copies,
+  `FinalIntegrationFixtures.lean` (since removed) still existed, and
+  `FinalIntegrationSmoke` stopped at `vm.max_map_count = 65530`. It is
+  superseded by `verification/final-integration-receipt.json`.
 - Most files in `verification/logs/` (176 of 228) are 0 bytes, which is normal
   for silent successful Lean compilations with no `#check` or `#print` output;
   see `verification/results.json` for every recorded exit code.
@@ -108,7 +123,12 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 
 - **Our files:** Licensed under the Apache License, Version 2.0 ([`LICENSE`](LICENSE)).
 - **Vendored upstream files:** The 151 files under `OAI/` (listed with SHA-256
-  hashes in `verification/OAI-bridge.sha256`) are vendored unmodified from
-  `openai/math` (`82134501e62799757b9ca899d24403885c3dd1bf`, matching
-  `25d68c071b4859f800ddbe07a3d51f37830104d2`) under the Apache License, Version
+  hashes in `verification/OAI-bridge.sha256`) are unmodified copies from
+  `openai/math`, byte-identical to the files at commit
+  `82134501e62799757b9ca899d24403885c3dd1bf`, under the Apache License, Version
   2.0 ([`LICENSE-openai-math.txt`](LICENSE-openai-math.txt)).
+- **Files modified from upstream:** `KhawwamLiteIntegral.lean`,
+  `KhawwamLiteModel.lean`, and `KhawwamLiteRedPair.lean` are adapted from
+  `openai/math` files at commit `25d68c071b4859f800ddbe07a3d51f37830104d2`.
+  Each says so in its header and names the file it came from; the upstream
+  license applies to the parts taken from there.
