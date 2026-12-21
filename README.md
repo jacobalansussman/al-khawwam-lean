@@ -82,6 +82,7 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 ## Contents and historical archive note
 
 - **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (compiled from [`paper/paper.tex`](paper/paper.tex) and [`paper/references.bib`](paper/references.bib); Hexagon preprint [`hexagon:2612.05289`](https://hexagonmath.org/abs/2612.05289)).
+- **Palomar Registry companion repo (Lean `v4.37.1`, 8 theorems verified by Comparator, `con-ron`, and `nanoda`):** <https://github.com/jacobalansussman/al-khawwam-palomar> (Palomar verification passed, submission `2iqy4wpdj02x`).
 - **Prove2Me verified formalization (Lean `v4.33.1`, 2 definitions + 10 proved public theorems):**
   - Problem 26 (`AlKhawwam.run26_correct`): <https://prove2.me/theorems/71345c99-bed4-52e2-b259-5df20aea5db1>
   - Problem 27 (`AlKhawwam.run27_correct`): <https://prove2.me/theorems/76c5c7a5-7ac2-5d07-a1f5-59959a1e4e5b>
