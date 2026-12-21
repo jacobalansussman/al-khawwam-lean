@@ -39,11 +39,11 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Qpos}{\mathbb{Q}_{>0}}
-\newcommand{\ayn}{\textsuperscript{$\scriptstyle\mathrm{c}$}}
-\newcommand{\hamza}{\textsuperscript{$\scriptstyle\prime$}}
-% Standard half-ring transliteration macros (pdflatex-safe):
-\renewcommand{\ayn}{\raisebox{0.9ex}{$\scriptscriptstyle\subset$}}
-\renewcommand{\hamza}{\raisebox{0.9ex}{$\scriptscriptstyle\supset$}}
+% Arabic `ayn and hamza, printed as the turned comma and the apostrophe (the
+% Library of Congress romanization). The empty group keeps a doubled `ayn from
+% joining into a double quotation mark.
+\newcommand{\ayn}{`{}}
+\newcommand{\hamza}{'{}}
 
 \lstset{
   basicstyle=\ttfamily\small,
@@ -59,7 +59,7 @@
 \title{Ibn al-Khaww\={a}m's Last Two Unsolved Problems (1277~CE):\\
 Historical Audit and Machine-Verified Decidability via Weak BSD}
 
-\author{Jacob Sussman\thanks{Working paper for the \emph{Oldest Open} project (\url{https://oldestopenmathproblem.com}).}}
+\author{Jacob Sussman\thanks{Working paper for the \emph{Oldest Open Math Problem} project (\url{https://oldestopenmathproblem.com}).}}
 
 \date{December 2026}
 
@@ -67,7 +67,7 @@ Historical Audit and Machine-Verified Decidability via Weak BSD}
 \maketitle
 
 \begin{abstract}
-In Sha\ayn b\={a}n 675~AH (January or early February~1277~CE), \ayn Im\={a}d al-D\={i}n \ayn Abd All\={a}h ibn Mu\d{h}ammad ibn al-Khaww\={a}m al-Baghd\={a}d\={i} concluded his arithmetic manual \emph{al-Faw\={a}\hamza id al-Bah\={a}\hamza iyya f\={i} al-qaw\={a}\hamza id al-\d{h}is\={a}biyya} with thirty-three problems for which he wrote that ``not a single answer can be given,'' explicitly refraining from claiming impossibility. Earlier mathematics and modern audits settled thirty-one of the thirty-three, leaving Problems~26 ($x^3 + y^2 = n$) and~27 ($x^3 + y^3 = n$) over $\Qpos$ as the last two open classification questions on his list---and, until a broader survey of 120--1277~CE surfaced earlier contested amicable-number claims in Th\={a}bit ibn Qurra, the earliest post-Nicomachus backup candidates in the \emph{Oldest Open} catalog.
+In Sha\ayn b\={a}n 675~AH (January or early February~1277~CE), \ayn Im\={a}d al-D\={i}n \ayn Abd All\={a}h ibn Mu\d{h}ammad ibn al-Khaww\={a}m al-Baghd\={a}d\={i} concluded his arithmetic manual \emph{al-Faw\={a}\hamza id al-Bah\={a}\hamza iyya f\={i} al-qaw\={a}\hamza id al-\d{h}is\={a}biyya} with thirty-three problems for which he wrote that ``not a single answer can be given,'' explicitly refraining from claiming impossibility. Earlier mathematics and modern audits settled thirty-one of the thirty-three, leaving Problems~26 ($x^3 + y^2 = n$) and~27 ($x^3 + y^3 = n$) over $\Qpos$ as the last two open classification questions on his list---and, until a broader survey of 120--1277~CE surfaced earlier contested amicable-number claims in Th\={a}bit ibn Qurra, the earliest post-Nicomachus backup candidates in the \emph{Oldest Open Math Problem} catalog.
 
 On 19~December 2026, OpenAI released a manuscript and Lean~4 formalization of the rank part of the Birch and Swinnerton-Dyer conjecture over $\Q$~\cite{OpenAIBSD2026}. Taken together with modularity~\cite{Wiles1995,BCDT2001}, Coates--Wiles~\cite{CoatesWiles1977}, and the conditional algorithmic framework of Manin~\cite{Manin1971} and Zimmer~\cite{Zimmer1977}, that theorem makes both problems effectively decidable: there exist terminating procedures that decide, for any $n \in \Qpos$, whether positive rational $x, y$ exist satisfying $x^3 + y^2 = n$ or $x^3 + y^3 = n$ (with companion decision functions that exhibit witnesses when they do), though the procedures have not yet been executed end to end and carry no running-time bound. Our contribution is limited to two parts: (1) a primary-source historical and textual audit of Ibn al-Khaww\={a}m's thirty-three problems and the \emph{\ayn adad mafr\={u}\d{d}} (``given number'') attribution ambiguity; and (2) an end-to-end Lean~4 (\texttt{v4.34.1}) bridge (\texttt{al-khawwam-lean}, \url{https://github.com/jacobalansussman/al-khawwam-lean}) linking the pinned upstream theorem \texttt{OAI.NumberTheory.BSD.RADCOM.main} to the decision procedures \texttt{answer26} and \texttt{answer27}, checked in an ordinary Lean build with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and zero \texttt{sorry}. Because the two final theorem statements mention only rational numbers, verifying the conclusions does not require trusting upstream's internal definition of the $L$-function.
 \end{abstract}
@@ -90,7 +90,7 @@ We separate the intellectual credit cleanly:
 \begin{enumerate}
   \item \textbf{Upstream proof of the weak BSD conjecture (December~2026):} The proof and Lean~4 formalization of the rank conjecture of Birch and Swinnerton-Dyer over $\Q$ appear in OpenAI's manuscript \emph{The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over $\Q$} (family~386 in \texttt{openai/math}, pinned commit \texttt{82134501e62799757b9ca899d24403885c3dd1bf}, released 19~December 2026)~\cite{OpenAIBSD2026}. The repository's own README describes its manuscripts as ``produced by an unnamed internal OpenAI model,'' characterizes them as ``raw research data,'' and defers to the mathematical community on matters of credit; its catalog (\texttt{lean/formalization.yaml}) currently lists the formalization's review status as \texttt{unchecked}. The upstream proof is days old and has not yet undergone peer review.
   \item \textbf{Classical arithmetic geometry and conditional decidability:} All of the mathematical ideas linking elliptic-curve $L$-functions to Diophantine decidability belong to the classical literature: modularity of elliptic curves over $\Q$~\cite{Wiles1995,BCDT2001}; the Coates--Wiles theorem~\cite{CoatesWiles1977} (for CM curves, which already covers all Mordell curves $Y^2 = X^3 + B$ since they have CM by $\Z[\omega]$); the rank-$\le 1$ theorems of Gross--Zagier~\cite{GrossZagier1986}, Rubin~\cite{Rubin1987}, and Kolyvagin~\cite{Kolyvagin1990}; the conditional BSD rank-and-generator algorithm of Manin~\cite{Manin1971} and Zimmer~\cite{Zimmer1977}; the literature on sums of two rational cubes and Mordell curves~\cite{Sylvester1879,Selmer1951,Satge1987,Elkies1994,ABS2022}; Voutier and Yabuta's local minimal-model tables for $Y^2 = X^3 + B$~\cite{VoutierYabuta2016}; and Kimball Martin's local conductor bounds for modular abelian varieties~\cite{Martin2024}.
-  \item \textbf{This paper's scope:} Our modest contribution is confined to (a) a primary-source historical and philological audit of Ibn al-Khaww\={a}m's thirty-three problems within the \emph{Oldest Open} catalog, and (b) wiring up and checking the Lean~4 bridge (\texttt{al-khawwam-lean}) connecting the pinned upstream theorems to \texttt{answer26\_correct} and \texttt{answer27\_correct}.
+  \item \textbf{This paper's scope:} Our modest contribution is confined to (a) a primary-source historical and philological audit of Ibn al-Khaww\={a}m's thirty-three problems within the \emph{Oldest Open Math Problem} catalog, and (b) wiring up and checking the Lean~4 bridge (\texttt{al-khawwam-lean}) connecting the pinned upstream theorems to \texttt{answer26\_correct} and \texttt{answer27\_correct}.
 \end{enumerate}
 
 \section{Historical Context and Audit of the Thirty-Three Problems}
@@ -131,7 +131,7 @@ The Arabic participle \emph{mafr\={u}\d{d}} (``posited, given'') denotes an inpu
   \item \textbf{Reading~A (narrow / universal --- long settled):} Divide \emph{any} given $n \in \Qpos$. This is impossible, because $n = 1$ fails for both $x^3 + y^2 = 1$ (Euler: $Y^2 = X^3 + 1$ has rank~$0$ and rational points only at $X \in \{-1, 0, 2\}$) and $x^3 + y^3 = 1$ (Euler's proof of Fermat's Last Theorem for $n=3$).
   \item \textbf{Reading~B (broad / classification --- open until December~2026):} Determine \emph{which} given $n \in \Qpos$ admit a decomposition, and find $(x,y) \in \Qpos^2$ when they do. In Diophantus's \emph{Arithmetica}, when a given-number problem is not universally solvable, the author states a condition (\emph{diorismos}) on the datum (for example, Greek Book~V.9 on sums of two squares).
 \end{itemize}
-Earlier commentators who noticed the ambiguity of \emph{\ayn adad mafr\={u}\d{d}} addressed it on \textbf{Problem~4}: al-K\={a}sh\={i}~(1320, reported in~\cite{Fazlioglu1995}, pp.~112--113) remarked that there is no general solution for an arbitrary datum while $24$ works; and a later Arabic commentator on Bah\={a}\hamza\ al-D\={i}n's copy of Problem~4 (quoted by Nesselmann in~1843~\cite{Nesselmann1843}) distinguished a number chosen by the solver (easy), a number chosen by another (``solution unknown''), and $10$ (impossible). For Problems~26 and~27 specifically, Fazl\i o\u{g}lu~(1995) notes the phrasing without calling either open or settled, Derouiche~(2025) transcribes them without analyzing the ambiguity, and Tomov~(2026) explicitly identifies both readings without choosing between them. Accordingly, the \emph{Oldest Open} catalog graded both entries as \texttt{contested}~\cite{OldestOpen2026}.
+Earlier commentators who noticed the ambiguity of \emph{\ayn adad mafr\={u}\d{d}} addressed it on \textbf{Problem~4}: al-K\={a}sh\={i}~(1320, reported in~\cite{Fazlioglu1995}, pp.~112--113) remarked that there is no general solution for an arbitrary datum while $24$ works; and a later Arabic commentator on Bah\={a}\hamza\ al-D\={i}n's copy of Problem~4 (quoted by Nesselmann in~1843~\cite{Nesselmann1843}) distinguished a number chosen by the solver (easy), a number chosen by another (``solution unknown''), and $10$ (impossible). For Problems~26 and~27 specifically, Fazl\i o\u{g}lu~(1995) notes the phrasing without calling either open or settled, Derouiche~(2025) transcribes them without analyzing the ambiguity, and Tomov~(2026) explicitly identifies both readings without choosing between them. Accordingly, the \emph{Oldest Open Math Problem} catalog graded both entries as \texttt{contested}~\cite{OldestOpen2026}.
 
 Checking all ten surviving books of Diophantus's \emph{Arithmetica}---the six Greek books~\cite{Heath1910} and the four Arabic books IV--VII~\cite{Sesiano1982}---confirms that neither Problem~26 nor Problem~27 occurs there: Greek~IV.1 (and Arabic~V.7) imposes an extra constraint fixing the sum of the cube roots, and Greek~V.16 treats only rewriting a difference of two cubes as a sum of two cubes. Nor do either appear in Sesiano's survey of Ab\={u} K\={a}mil and al-Karaj\={i}.
 
@@ -187,9 +187,9 @@ Table~\ref{tab:33} summarizes our audit of all thirty-three problems (drawing on
 33 & Split $10$ under given-number condition & Solved & Cubic (Cardano) \\
 \end{longtable}
 
-\subsection{Position in the \emph{Oldest Open} Chronology}
+\subsection{Position in the \emph{Oldest Open Math Problem} Chronology}
 
-Within the \emph{Oldest Open} catalog~\cite{OldestOpen2026}, Nicomachus of Gerasa (c.~100~CE: whether every perfect number is even, and whether infinitely many exist) remains the oldest open headline. A subsequent survey of 120--1277~CE surfaced five earlier \texttt{contested} open claims on amicable numbers---beginning with Th\={a}bit ibn Qurra's Proposition~10 (c.~860--901~CE) and continuing through Ibn S\={i}n\={a}, al-Baghd\={a}d\={i}, and Ibn Fall\={u}s---placing those entries ahead of Ibn al-Khaww\={a}m on the contested tier, while Goldbach's conjecture (Euler's letter of 1742) remains the earliest post-Nicomachus backup graded \texttt{plain-meaning} or \texttt{word-for-word}. With Problems~26 and~27 now recorded as settled on Reading~B (subject to peer review of the upstream BSD proof), both entries remain visible on the site crossed out.
+Within the \emph{Oldest Open Math Problem} catalog~\cite{OldestOpen2026}, Nicomachus of Gerasa (c.~100~CE: whether every perfect number is even, and whether infinitely many exist) remains the oldest open headline. A subsequent survey of 120--1277~CE surfaced five earlier \texttt{contested} open claims on amicable numbers---beginning with Th\={a}bit ibn Qurra's Proposition~10 (c.~860--901~CE) and continuing through Ibn S\={i}n\={a}, al-Baghd\={a}d\={i}, and Ibn Fall\={u}s---placing those entries ahead of Ibn al-Khaww\={a}m on the contested tier. With Problems~26 and~27 now recorded as settled on Reading~B (subject to peer review of the upstream BSD proof), both entries remain visible on the site crossed out.
 
 \section{Mathematical Reduction to Mordell Curves and Weak BSD}
 
@@ -275,7 +275,7 @@ The companion functions \texttt{integrated26} and \texttt{integrated27} return t
 \begin{remark}[Computability and trust boundary]
 Two points about Theorem~\ref{thm:main} deserve explicit notice:
 \begin{enumerate}
-  \item \emph{Computability is a compiler fact, not an internal theorem.} The equivalence $\mathtt{answer26}(n) = \mathrm{true} \iff \exists x, y \in \Qpos, \dots$ could be inhabited classically by any noncomputable Boolean function. What establishes algorithmic computability is that Lean compiles \texttt{answer26}, \texttt{answer27}, and all 20 runtime-path modules without the \texttt{noncomputable} marker, using \texttt{OAI.NumberTheory.BSD.RADCOM.main} purely in \texttt{Prop} to justify termination of \texttt{Nat.find}. No internal \texttt{ComputablePred} theorem (as requested by \emph{Oldest Open} RULES~\S4) has yet been proved.
+  \item \emph{Computability is a compiler fact, not an internal theorem.} The equivalence $\mathtt{answer26}(n) = \mathrm{true} \iff \exists x, y \in \Qpos, \dots$ could be inhabited classically by any noncomputable Boolean function. What establishes algorithmic computability is that Lean compiles \texttt{answer26}, \texttt{answer27}, and all 20 runtime-path modules without the \texttt{noncomputable} marker, using \texttt{OAI.NumberTheory.BSD.RADCOM.main} purely in \texttt{Prop} to justify termination of \texttt{Nat.find}. No internal \texttt{ComputablePred} theorem (as requested by \emph{Oldest Open Math Problem} RULES~\S4) has yet been proved.
   \item \emph{Minimal statement trust.} Because the final statements of \texttt{answer26\_correct} and \texttt{answer27\_correct} mention \emph{only} rational numbers ($\Q$), no reader needs to inspect or trust upstream's Lean definition of $L(E, s)$ or \texttt{MainStatement}: whatever internal definitions upstream used, Lean's kernel verified the elementary Diophantine equivalence over $\Q$. What remains in the trusted base is the Lean~4.34.1 toolchain, build integrity, and the compiler's computability check.
 \end{enumerate}
 \end{remark}
