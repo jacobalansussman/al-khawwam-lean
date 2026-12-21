@@ -81,7 +81,7 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 
 ## Contents and historical archive note
 
-- **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (compiled from [`paper/paper.tex`](paper/paper.tex) and [`paper/references.bib`](paper/references.bib)).
+- **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (compiled from [`paper/paper.tex`](paper/paper.tex) and [`paper/references.bib`](paper/references.bib); Hexagon preprint [`hexagon:2612.05289`](https://hexagonmath.org/abs/2612.05289)).
 - Root `.lean` files, `OldestOpen/`, and the selected `OAI/` statement files
   match `SOURCE_SHA256SUMS` byte for byte.
 - `verification/plan.json`, `verification/results.json`, and
