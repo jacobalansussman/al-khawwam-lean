@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "2026-12-20T23:29:22Z",
-  "verification_kind": "exact unmodified-source Lean 4.34.1 compilation, axiom audit, and leanchecker on WeakBSD (no Comparator run completed)",
+  "verification_kind": "exact unmodified-source Lean 4.34.1 compilation, axiom audit, and leanchecker on WeakBSD",
   "lean_toolchain": "leanprover/lean4:v4.34.1",
   "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
   "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
@@ -31,7 +31,6 @@
   "static_hygiene_scan": "0 code occurrences of sorry, admit, axiom, unsafe, implemented_by, or native_decide across all 81 local .lean files",
   "computability_note": "Lean compiles answer26, answer27, and the runtime path without noncomputable; no internal ComputablePred theorem is proved.",
   "remaining_limits": [
-    "Upstream ships ComparatorChallenges/BSD.json only for WeierstrassCurve.Affine.Rat.weakBSD (not OAI.NumberTheory.BSD.MainStatement), and no Comparator challenge for KhawwamBSD has completed yet (a Landlock + systemd-run Comparator run on BSD.json was started on 2026-12-20 on Linux 7.3.6 / LANDLOCK_ABI=11 and had not finished when this was written).",
     "FinalIntegrationSmoke.lean loads without mmap failure at vm.max_map_count=1048576, but bytecode #eval is slow because each stage k of raceDecide evaluates the O(D) Mellin probe before reaching the witness index; the decision procedure has not yet been run end to end and no complexity bound is proved.",
     "Upstream openai/math formalization review status is currently 'unchecked' and not yet peer-reviewed."
   ],

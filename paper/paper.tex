@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% Lets TeX break a line before a long code name instead of running into the margin.
+\emergencystretch=3em
+
+% Take the section sign (\S), the list bullet and the footnote asterisk from the
+% Computer Modern symbol font, which every TeX installation has in scalable form;
+% the newer default (TS1) needs the cm-super fonts.
+\DeclareTextSymbolDefault{\textsection}{OMS}
+\DeclareTextSymbolDefault{\textbullet}{OMS}
+\DeclareTextSymbolDefault{\textasteriskcentered}{OMS}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Qpos}{\mathbb{Q}_{>0}}
+\newcommand{\ayn}{\textsuperscript{$\scriptstyle\mathrm{c}$}}
+\newcommand{\hamza}{\textsuperscript{$\scriptstyle\prime$}}
+% Standard half-ring transliteration macros (pdflatex-safe):
+\renewcommand{\ayn}{\raisebox{0.9ex}{$\scriptscriptstyle\subset$}}
+\renewcommand{\hamza}{\raisebox{0.9ex}{$\scriptscriptstyle\supset$}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  keepspaces=true,
+  backgroundcolor=\color{gray!6},
+  % The Lean listing uses four non-ASCII symbols; pdflatex needs them mapped.
+  literate={ℚ}{{$\mathbb{Q}$}}1 {↔}{{$\leftrightarrow$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1
+}
+
+\title{Ibn al-Khaww\={a}m's Last Two Unsolved Problems (1277~CE):\\
+Historical Audit and Machine-Verified Decidability via Weak BSD}
+
+\author{Jacob Sussman\thanks{Working paper for the \emph{Oldest Open} project (\url{https://oldestopenmathproblem.com}).}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Sha\ayn b\={a}n 675~AH (January or early February~1277~CE), \ayn Im\={a}d al-D\={i}n \ayn Abd All\={a}h ibn Mu\d{h}ammad ibn al-Khaww\={a}m al-Baghd\={a}d\={i} concluded his arithmetic manual \emph{al-Faw\={a}\hamza id al-Bah\={a}\hamza iyya f\={i} al-qaw\={a}\hamza id al-\d{h}is\={a}biyya} with thirty-three problems for which he wrote that ``not a single answer can be given,'' explicitly refraining from claiming impossibility. Earlier mathematics and modern audits settled thirty-one of the thirty-three, leaving Problems~26 ($x^3 + y^2 = n$) and~27 ($x^3 + y^3 = n$) over $\Qpos$ as the last two open classification questions on his list---and, until a broader survey of 120--1277~CE surfaced earlier contested amicable-number claims in Th\={a}bit ibn Qurra, the earliest post-Nicomachus backup candidates in the \emph{Oldest Open} catalog.
+
+On 19~December 2026, OpenAI released a manuscript and Lean~4 formalization of the rank part of the Birch and Swinnerton-Dyer conjecture over $\Q$~\cite{OpenAIBSD2026}. Taken together with modularity~\cite{Wiles1995,BCDT2001}, Coates--Wiles~\cite{CoatesWiles1977}, and the conditional algorithmic framework of Manin~\cite{Manin1971} and Zimmer~\cite{Zimmer1977}, that theorem makes both problems effectively decidable: there exist terminating procedures that decide, for any $n \in \Qpos$, whether positive rational $x, y$ exist satisfying $x^3 + y^2 = n$ or $x^3 + y^3 = n$ (with companion decision functions that exhibit witnesses when they do), though the procedures have not yet been executed end to end and carry no running-time bound. Our contribution is limited to two parts: (1) a primary-source historical and textual audit of Ibn al-Khaww\={a}m's thirty-three problems and the \emph{\ayn adad mafr\={u}\d{d}} (``given number'') attribution ambiguity; and (2) an end-to-end Lean~4 (\texttt{v4.34.1}) bridge (\texttt{al-khawwam-lean}, \url{https://github.com/jacobalansussman/al-khawwam-lean}) linking the pinned upstream theorem \texttt{OAI.NumberTheory.BSD.RADCOM.main} to the decision procedures \texttt{answer26} and \texttt{answer27}, checked in an ordinary Lean build with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and zero \texttt{sorry}. Because the two final theorem statements mention only rational numbers, verifying the conclusions does not require trusting upstream's internal definition of the $L$-function.
+\end{abstract}
+
+\section{Introduction and Attribution of Credit}
+
+In the closing chapter of \emph{al-Faw\={a}\hamza id al-Bah\={a}\hamza iyya f\={i} al-qaw\={a}\hamza id al-\d{h}is\={a}biyya} (completed in Isfahan in Sha\ayn b\={a}n 675~AH, i.e., January or early February~1277~CE), Ibn al-Khaww\={a}m al-Baghd\={a}d\={i} collected thirty-three algebraic and Diophantine problems that he could not solve. He opened the chapter with an unusual disclaimer: he did not claim to prove them impossible, only that he lacked the means to solve them, leaving them to any reader who might possess greater power~\cite{Fazlioglu1995}.
+
+Over the ensuing centuries, general advances in algebra and number theory---cubic and quartic radicals (Cardano and Ferrari, 1545), Fermat's method of infinite descent, Euler's work on $x^3 + y^3 = z^3$ and $y^2 = x^3 \pm 1$, nineteenth-century studies of the problems repeated by Bah\={a}\hamza\ al-D\={i}n al-\ayn\={A}mil\={i} (Nesselmann, Marre, Libri, and Genocchi), and modern analyses by Fazl\i o\u{g}lu~(1995)~\cite{Fazlioglu1995} and Tomov~(2026)~\cite{Tomov2026}---resolved thirty-one of the thirty-three entries. Only two remained open under their Diophantine classification reading:
+\begin{align}
+  \text{Problem 26:} &\qquad x^3 + y^2 = n, \qquad x, y \in \Qpos, \label{eq:p26} \\
+  \text{Problem 27:} &\qquad x^3 + y^3 = n, \qquad x, y \in \Qpos, \label{eq:p27}
+\end{align}
+where $n \in \Qpos$ is a ``given number'' (\emph{\ayn adad mafr\={u}\d{d}}).
+
+Neither problem is a single true-or-false claim: some positive rationals admit representations ($2 = 1^3 + 1^2$, $9 = 1^3 + 2^3$, $7 = (4/3)^3 + (5/3)^3$), whereas others do not ($n = 1$ fails for both). Under the classification reading, settling~\eqref{eq:p26} and~\eqref{eq:p27} means supplying a general terminating decision procedure that accepts any $n \in \Qpos$ and returns \texttt{true} if and only if a positive rational solution exists (with companion functions producing explicit witnesses $(x, y) \in \Qpos^2$ in the affirmative case).
+
+\paragraph{Attribution of credit and status of upstream work.}
+We separate the intellectual credit cleanly:
+\begin{enumerate}
+  \item \textbf{Upstream proof of the weak BSD conjecture (December~2026):} The proof and Lean~4 formalization of the rank conjecture of Birch and Swinnerton-Dyer over $\Q$ appear in OpenAI's manuscript \emph{The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over $\Q$} (family~386 in \texttt{openai/math}, pinned commit \texttt{82134501e62799757b9ca899d24403885c3dd1bf}, released 19~December 2026)~\cite{OpenAIBSD2026}. The repository's own README describes its manuscripts as ``produced by an unnamed internal OpenAI model,'' characterizes them as ``raw research data,'' and defers to the mathematical community on matters of credit; its catalog (\texttt{lean/formalization.yaml}) currently lists the formalization's review status as \texttt{unchecked}. The upstream proof is days old and has not yet undergone peer review.
+  \item \textbf{Classical arithmetic geometry and conditional decidability:} All of the mathematical ideas linking elliptic-curve $L$-functions to Diophantine decidability belong to the classical literature: modularity of elliptic curves over $\Q$~\cite{Wiles1995,BCDT2001}; the Coates--Wiles theorem~\cite{CoatesWiles1977} (for CM curves, which already covers all Mordell curves $Y^2 = X^3 + B$ since they have CM by $\Z[\omega]$); the rank-$\le 1$ theorems of Gross--Zagier~\cite{GrossZagier1986}, Rubin~\cite{Rubin1987}, and Kolyvagin~\cite{Kolyvagin1990}; the conditional BSD rank-and-generator algorithm of Manin~\cite{Manin1971} and Zimmer~\cite{Zimmer1977}; the literature on sums of two rational cubes and Mordell curves~\cite{Sylvester1879,Selmer1951,Satge1987,Elkies1994,ABS2022}; Voutier and Yabuta's local minimal-model tables for $Y^2 = X^3 + B$~\cite{VoutierYabuta2016}; and Kimball Martin's local conductor bounds for modular abelian varieties~\cite{Martin2024}.
+  \item \textbf{This paper's scope:} Our modest contribution is confined to (a) a primary-source historical and philological audit of Ibn al-Khaww\={a}m's thirty-three problems within the \emph{Oldest Open} catalog, and (b) wiring up and checking the Lean~4 bridge (\texttt{al-khawwam-lean}) connecting the pinned upstream theorems to \texttt{answer26\_correct} and \texttt{answer27\_correct}.
+\end{enumerate}
+
+\section{Historical Context and Audit of the Thirty-Three Problems}
+
+\subsection{Author, Dating, and Transmission}
+
+\ayn Im\={a}d al-D\={i}n \ayn Abd All\={a}h ibn Mu\d{h}ammad ibn al-Khaww\={a}m al-Baghd\={a}d\={i} (born Dh\={u} al-Qa\ayn da 643~AH / March--April~1246~CE, died 724~AH / 1323--24~CE) was an Iraqi mathematician and jurist active in Baghdad and Isfahan during the Ilkhanid period, and the teacher of Kam\={a}l al-D\={i}n al-F\={a}ris\={i}. His arithmetic treatise \emph{al-Faw\={a}\hamza id al-Bah\={a}\hamza iyya f\={i} al-qaw\={a}\hamza id al-\d{h}is\={a}biyya} (dedicated to Bah\={a}\hamza\ al-D\={i}n Mu\d{h}ammad al-Juwayn\={i}, d.~678/1279, son of the Ilkhanid vizier Shams al-D\={i}n al-Juwayn\={i}~\cite{Fazlioglu1995}) was completed in \textbf{Sha\ayn b\={a}n 675~AH}. Since 1~Sha\ayn b\={a}n 675~AH fell around 8~January 1277~CE (Julian), the month ran through approximately 5~February 1277~CE, dating the work to \textbf{January or early February 1277~CE}; several modern studies (including~\cite{Fazlioglu1995,Derouiche2025}) print ``January 1276'' due to a one-year calendar-conversion slip, and the same slip gives ``March 1245'' for his birth in~\cite{Fazlioglu1995} (1~Dh\={u} al-Qa\ayn da 643~AH fell around 20~March 1246).
+
+The closing chapter of thirty-three unsolved problems circulated widely across later Islamic and European scholarship:
+\begin{itemize}
+  \item \textbf{\ayn Im\={a}d al-D\={i}n al-K\={a}sh\={i} (1320~CE):} Wrote a commentary on the treatise analyzing, among other points, the phrasing of Problem~4 (reported in~\cite{Fazlioglu1995}, pp.~112--113).
+  \item \textbf{Bah\={a}\hamza\ al-D\={i}n al-\ayn\={A}mil\={i} (c.~1600~CE):} Reproduced \textbf{seven} of Ibn al-Khaww\={a}m's problems (in al-\ayn\={A}mil\={i}'s order: Ibn al-Khaww\={a}m \#4, 18, 17, 24, 32, 8, and~19; see~\cite{Fazlioglu1995}, p.~81) at the close of his \emph{Khul\={a}\d{s}at al-\d{h}is\={a}b}. These seven were made available in German by G.~H.~F.~Nesselmann~(1843)~\cite{Nesselmann1843} and in French by Aristide Marre~(1846)~\cite{Marre1846}.
+  \item \textbf{Modern scholarship:} \.{I}hsan Fazl\i o\u{g}lu~\cite{Fazlioglu1995} (drawing on an earlier 1986/1988 study by Abdeljaouad and Hedfi, cited via Fazl\i o\u{g}lu and not directly consulted here) published a critical Arabic edition of all thirty-three problems from ten manuscripts (including BL~Or.~5615 and India Office~771) in Appendix~2 (pp.~122--125). K.~I.~A.~Derouiche~\cite{Derouiche2025} published a recent transcription (omitting Problems~7 and~24 and misstating several formulas, though reproducing a folio of the Sadr Madrasa manuscript covering the chapter heading and Problems~1--4). Latchezar Tomov~\cite{Tomov2026} corrected Derouiche's text and supplied explicit resolutions for Problems~11, 16, 17, 21, and~28.
+\end{itemize}
+
+\subsection{The Chapter Heading and Text of Problems 26 and 27}
+
+In the Sadr Madrasa copy (reproduced in~\cite{Derouiche2025}, Fig.~1, matching~\cite{Fazlioglu1995}, Appendix~2, p.~122 apart from \emph{\d{h}allih\={a}} ``solve them'' vs.\ \emph{\ayn amalih\={a}} ``do them''), the chapter heading reads:
+\begin{quote}
+\emph{Fa\d{s}l f\={i} dhikr al-mas\={a}\hamza il allat\={i} l\={a} yumkinu an yu\hamza t\={a} bi-jaw\={a}b w\={a}\d{h}id minh\={a}, wa-lasn\={a} nadda\ayn\={i} an nuq\={i}ma al-burh\={a}n \ayn al\={a} imtin\={a}\ayn ih\={a}, wa-innam\={a} naq\={u}lu inn\={a} l\={a} yumkinun\={a} \d{h}alluh\={a}\dots}\\[4pt]
+``Section on the problems for which not a single answer can be given. We do not claim to prove that they are impossible; we only say that we cannot solve them\dots''
+\end{quote}
+Fazl\i o\u{g}lu's edition continues: ``whoever has the power to reach them has a power we do not possess'' (\emph{fa-man k\={a}na f\={i} quwwatihi al-wu\d{s}\={u}l ilayh\={a}, fa-f\={i} quwwatihi m\={a} laysa f\={i} quwwatin\={a}}).
+
+Problems~26 and~27 appear on p.~125 of Fazl\i o\u{g}lu's Appendix~2 as:
+\begin{itemize}
+  \item \textbf{Problem~26:} \emph{Nur\={i}du an naqsima \ayn adadan mafr\={u}\d{d}an bi-qismayn a\d{h}aduhum\={a} muka\ayn\ayn aban wa-l-\={a}khar murabba\ayn an} (``We want to divide a given number into two parts, one of them a cube and the other a square'').
+  \item \textbf{Problem~27:} \emph{Nur\={i}du an naqsima \ayn adadan mafr\={u}\d{d}an bi-qismayn muka\ayn\ayn abayn} (``We want to divide a given number into two cubes'').
+\end{itemize}
+The same two statements in Arabic script are printed in the corresponding catalog entries~\cite{OldestOpen2026}.
+
+\subsection{Domain Convention, the \emph{\ayn adad mafr\={u}\d{d}} Ambiguity, and Diophantus}
+
+In classical Arabic algebra following Diophantus, two domain conventions apply across Ibn al-Khaww\={a}m's list: \emph{determinate} algebraic equations (such as Problems~17, 21, and~28) are solved by exhibiting their real positive root, whether rational or irrational; whereas \emph{indeterminate} (Diophantine) problems---including Problems~26 and~27, which would be trivial over $\R_{>0}$---seek positive rational solutions ($\Qpos$).
+
+The Arabic participle \emph{mafr\={u}\d{d}} (``posited, given'') denotes an input datum fixed in advance by the poser rather than chosen freely by the solver---used identically in Problems~4, 5, 6, 15, and~25. Because the Arabic text includes no explicit quantifier such as ``for every number'' or ``determine which numbers,'' two readings exist:
+\begin{itemize}
+  \item \textbf{Reading~A (narrow / universal --- long settled):} Divide \emph{any} given $n \in \Qpos$. This is impossible, because $n = 1$ fails for both $x^3 + y^2 = 1$ (Euler: $Y^2 = X^3 + 1$ has rank~$0$ and rational points only at $X \in \{-1, 0, 2\}$) and $x^3 + y^3 = 1$ (Euler's proof of Fermat's Last Theorem for $n=3$).
+  \item \textbf{Reading~B (broad / classification --- open until December~2026):} Determine \emph{which} given $n \in \Qpos$ admit a decomposition, and find $(x,y) \in \Qpos^2$ when they do. In Diophantus's \emph{Arithmetica}, when a given-number problem is not universally solvable, the author states a condition (\emph{diorismos}) on the datum (for example, Greek Book~V.9 on sums of two squares).
+\end{itemize}
+Earlier commentators who noticed the ambiguity of \emph{\ayn adad mafr\={u}\d{d}} addressed it on \textbf{Problem~4}: al-K\={a}sh\={i}~(1320, reported in~\cite{Fazlioglu1995}, pp.~112--113) remarked that there is no general solution for an arbitrary datum while $24$ works; and a later Arabic commentator on Bah\={a}\hamza\ al-D\={i}n's copy of Problem~4 (quoted by Nesselmann in~1843~\cite{Nesselmann1843}) distinguished a number chosen by the solver (easy), a number chosen by another (``solution unknown''), and $10$ (impossible). For Problems~26 and~27 specifically, Fazl\i o\u{g}lu~(1995) notes the phrasing without calling either open or settled, Derouiche~(2025) transcribes them without analyzing the ambiguity, and Tomov~(2026) explicitly identifies both readings without choosing between them. Accordingly, the \emph{Oldest Open} catalog graded both entries as \texttt{contested}~\cite{OldestOpen2026}.
+
+Checking all ten surviving books of Diophantus's \emph{Arithmetica}---the six Greek books~\cite{Heath1910} and the four Arabic books IV--VII~\cite{Sesiano1982}---confirms that neither Problem~26 nor Problem~27 occurs there: Greek~IV.1 (and Arabic~V.7) imposes an extra constraint fixing the sum of the cube roots, and Greek~V.16 treats only rewriting a difference of two cubes as a sum of two cubes. Nor do either appear in Sesiano's survey of Ab\={u} K\={a}mil and al-Karaj\={i}.
+
+\subsection{Complete Audit of All Thirty-Three Problems}
+
+Table~\ref{tab:33} summarizes our audit of all thirty-three problems (drawing on~\cite{Fazlioglu1995,Nesselmann1843,Marre1846,Derouiche2025,Tomov2026} and independent PARI/GP~2.19 \texttt{ellrank}/\texttt{hyperellratpoints} checks). Notably, Problem~2 is \emph{not} the open perfect-cuboid problem: the Sadr Madrasa Arabic specifies that the sum of the \emph{squares} of any two equals the square of the third, making it trivially impossible.
+
+\begin{longtable}{@{}r p{5.5cm} p{2.4cm} p{5.4cm}@{}}
+\caption{Audit of all 33 problems in Ibn al-Khaww\={a}m's closing chapter (1277~CE).}
+\label{tab:33}\\
+\toprule
+\# & Problem summary & Status & Resolution \\
+\midrule
+\endfirsthead
+\toprule
+\# & Problem summary & Status & Resolution \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Two squares whose sum and difference are squares & Impossible & Fermat's right-triangle theorem \\
+2 & Three squares with square sum; sum of \emph{squares} of any two equals square of third & Impossible & Summing forces $0$~\cite{Tomov2026}; also Fermat $n=4$ \\
+3 & Right triangle with square sides ($x^4+y^4=z^4$) & Impossible & Fermat $n=4$ \\
+4 & Split $10$ so $(x+\sqrt{x})(y+\sqrt{y})=a$ (given) & Solved & Quartic (Ferrari, 1545) \\
+5 & Split $10$ so $(x/y+y/x)^2 x=a$ (given) & Solved & Quartic (Ferrari); \cite{Tomov2026} \S4.7 \\
+6 & Split $10$ so $x\sqrt{x}+y\sqrt{y}=a$ (given) & Solved & Cubic $S^3-30S+2a=0$~\cite{Tomov2026} \S2 \\
+7 & $x^4+x^2+1=\square$ & Impossible & Euler; Adrain 1825 \\
+8 & Three squares in continued proportion with square sum & Impossible & Same curve as \#7; PARI rank $0$ \\
+9 & Two squares $X,Y$ with $X(X+Y)=Y^2$ & Impossible & Forces $Y/X=\varphi \notin \Q$ \\
+10 & Four squares returning after repeated multiplication & Trivial ($1,1,1,1$) & Elementary \\
+11 & $x^2+y^2=10$ with $x^2+x, y^2+y$ squares & Impossible & Modulo $7$~\cite{Tomov2026} \S4.5 \\
+12 & $x^3+1=y^3$ & Impossible & Fermat $n=3$ (Euler) \\
+13 & $x^3/y^3+y^3/x^3=\square$ & Impossible & Reduces to $x^4+y^4=z^2$; rank $0$ \\
+14 & Two squares with $(x/y+y/x)x^2=\square$ & Impossible & Reduces to $x^4+y^4=z^2$ (Fermat) \\
+15 & Split $10$ under given-number condition & Solved & Cubic (Cardano, 1545) \\
+16 & $10x+10-x^2=\square$ & Impossible & $(x-5)^2+y^2=35$, $7\mid 35$~\cite{Tomov2026} \S4.1 \\
+17 & Zayd and \ayn Amr's inheritances & Solved (non-$\Q$) & Quartic $u^4-20u^2+u+95=0$~\cite{Marre1846,Tomov2026} \\
+18 & $x^2+10$ and $x^2-10$ both squares & Impossible & $10$ non-congruent (Genocchi; cited as 1855 in Dickson, 1882 in~\cite{Fazlioglu1995}; originals not seen) \\
+19 & $x^2+x+2$ and $x^2-x-2$ both squares & Solved ($34/15$) & Genocchi 1885 (cited in~\cite{Fazlioglu1995}); \cite{Tomov2026} \S4.6 \\
+20 & $x^4+10x+10=\square$ & Solved ($x=3$) & Libri (cited in~\cite{Fazlioglu1995}); \cite{Tomov2026} \S4.6 \\
+21 & $(x^2-x)\sqrt{x^2-x}=x^2$ (square minus root, times root of that difference, equals square) & Solved (non-$\Q$) & Cubic $x^3-3x^2+2x-1=0$~\cite{Fazlioglu1995,Tomov2026} \\
+22 & $x-y=10\sqrt{y}$, $x/y+y/x=\sqrt{y}$ & Solved & Cubic (Cardano) \\
+23 & $x^6-x^3=\square$ or $x^3-x^6=\square$ (a cube and its own square) & Trivial ($x=1$) & Reduces to $Y^2=X^3\pm 1$ (Euler); rank $0$ \\
+24 & $x^3+y^3=z^3$ & Impossible & Fermat $n=3$ (Euler) \\
+25 & Split given number under quotient condition & Solved & Cubic (Cardano) \\
+\textbf{26} & \textbf{Split given $n \in \Qpos$ into $x^3+y^2$} & \textbf{Decidable (2026)} & \textbf{Weak BSD~\cite{OpenAIBSD2026} + Lean bridge (this work; pending peer review)} \\
+\textbf{27} & \textbf{Split given $n \in \Qpos$ into $x^3+y^3$} & \textbf{Decidable (2026)} & \textbf{Weak BSD~\cite{OpenAIBSD2026} + Lean bridge (this work; pending peer review)} \\
+28 & Square-root equation in one square & Solved (non-$\Q$) & Two real irrational roots~\cite{Tomov2026} \S3 \\
+29 & Garments: $xy=a$, $x+\sqrt{y}=b$ & Solved & Cubic (Cardano) \\
+30 & Three cubes with product $n$ & Solvable iff $n=\text{cube}$ & Elementary \\
+31 & Wage $x\sqrt{x}/30=a$ & Solved & $x=(30a)^{2/3}$ \\
+32 & Split $10$ so $x/y+y/x$ equals one part & Solved & Cubic $x^3-8x^2-20x+100=0$ \\
+33 & Split $10$ under given-number condition & Solved & Cubic (Cardano) \\
+\end{longtable}
+
+\subsection{Position in the \emph{Oldest Open} Chronology}
+
+Within the \emph{Oldest Open} catalog~\cite{OldestOpen2026}, Nicomachus of Gerasa (c.~100~CE: whether every perfect number is even, and whether infinitely many exist) remains the oldest open headline. A subsequent survey of 120--1277~CE surfaced five earlier \texttt{contested} open claims on amicable numbers---beginning with Th\={a}bit ibn Qurra's Proposition~10 (c.~860--901~CE) and continuing through Ibn S\={i}n\={a}, al-Baghd\={a}d\={i}, and Ibn Fall\={u}s---placing those entries ahead of Ibn al-Khaww\={a}m on the contested tier, while Goldbach's conjecture (Euler's letter of 1742) remains the earliest post-Nicomachus backup graded \texttt{plain-meaning} or \texttt{word-for-word}. With Problems~26 and~27 now recorded as settled on Reading~B (subject to peer review of the upstream BSD proof), both entries remain visible on the site crossed out.
+
+\section{Mathematical Reduction to Mordell Curves and Weak BSD}
+
+We now outline the mathematical chain formalized in \texttt{al-khawwam-lean}. Every mathematical ingredient below comes from established arithmetic geometry~\cite{Manin1971,Zimmer1977,CoatesWiles1977,Wiles1995,BCDT2001,VoutierYabuta2016,Martin2024} together with the December~2026 weak BSD formalization~\cite{OpenAIBSD2026}.
+
+\subsection{Integral Scaling and Birational Models}
+
+For any $n = a/d \in \Qpos$ in lowest terms ($a, d \in \Z_{>0}$):
+\begin{itemize}
+  \item \textbf{Problem~26 ($x^3 + y^2 = n$):} Define $m_{26}(n) := n d^6 = a d^5 \in \Z_{>0}$. Scaling $(x, y) \mapsto (d^2 x, d^3 y)$ maps positive rational solutions of $x^3 + y^2 = n$ bijectively to positive rational solutions of $u^3 + v^2 = m_{26}(n)$. Setting $(X, Y) = (-u, v)$ identifies these with affine rational points on the Mordell elliptic curve
+  \[
+    E_{26}(n) : \quad Y^2 = X^3 + m_{26}(n) \qquad (\Delta = -432\, m_{26}(n)^2 \neq 0)
+  \]
+  lying in $U_{26} \cap E_{26}(n)(\R)$, where $U_{26} = \{(X, Y) \in \R^2 : X < 0,\; Y > 0\}$; this intersection is nonempty (e.g.\ at $X = -\frac{1}{2} m_{26}(n)^{1/3}$, $Y = \sqrt{\frac{7}{8} m_{26}(n)}$).
+  \item \textbf{Problem~27 ($x^3 + y^3 = n$):} Define $m_{27}(n) := n d^3 = a d^2 \in \Z_{>0}$ and $B_{27}(n) := -432\, m_{27}(n)^2 \in \Z_{<0}$. Scaling $(x, y) \mapsto (dx, dy)$ reduces $x^3 + y^3 = n$ to $u^3 + v^3 = m_{27}(n)$. The classical birational isomorphism
+  \[
+    u = \frac{36 m_{27}(n) + Y}{6X}, \qquad v = \frac{36 m_{27}(n) - Y}{6X}
+  \]
+  identifies positive rational solutions of $u^3 + v^3 = m_{27}(n)$ with affine rational points on
+  \[
+    E_{27}(n) : \quad Y^2 = X^3 - 432\, m_{27}(n)^2
+  \]
+  lying in $U_{27} \cap E_{27}(n)(\R)$, where $U_{27} = \{(X, Y) \in \R^2 : X > 0,\; |Y| < 36 m_{27}(n)\}$ (nonempty, e.g.\ at $Y = 0$, $X = (432 m_{27}(n)^2)^{1/3} > 0$).
+\end{itemize}
+Both problems therefore reduce to deciding whether a Mordell curve $E_B : Y^2 = X^3 + B$ ($B \in \Z \setminus \{0\}$) has a rational point in a specified nonempty open affine region $U \cap E_B(\R)$.
+
+\subsection{Positive Rank Implies Positive Rational Solutions}
+
+For every $B \in \Z \setminus \{0\}$, the discriminant $\Delta(E_B) = -432 B^2$ is strictly negative, so $X^3 + B = 0$ has a single real root and $E_B(\R)$ is a connected compact one-dimensional real Lie group isomorphic to $\R / \Z$.
+
+\begin{proposition}[Positive-orthant reachability]
+\label{prop:reach}
+Let $E_B : Y^2 = X^3 + B$ ($B \neq 0$). If $\operatorname{rank} E_B(\Q) \ge 1$, then $E_B(\Q)$ is dense in $E_B(\R)$ and therefore meets every nonempty open affine subset $U \cap E_B(\R)$. In particular, positive Mordell--Weil rank of $E_{26}(n)$ (resp.\ $E_{27}(n)$) implies that~\eqref{eq:p26} (resp.~\eqref{eq:p27}) admits a solution $(x,y) \in \Qpos^2$.
+\end{proposition}
+
+\begin{proof}[Formalization summary]
+Positive rank gives a point $P \in E_B(\Q)$ of infinite order; in the connected circle group $E_B(\R) \cong \R/\Z$, $\langle P \rangle$ is dense and hence meets the nonempty open sets $U_{26} \cap E_{26}(n)(\R)$ and $U_{27} \cap E_{27}(n)(\R)$. This argument is fully formalized without \texttt{sorry} in \texttt{OldestOpen/Khawwam/PositiveRank.lean}, \texttt{CircleSubgroup.lean}, \texttt{CircleFrontier.lean}, and \texttt{RationalReachability.lean}.
+\end{proof}
+
+In the remaining case $\operatorname{rank} E_B(\Q) = 0$, the group $E_B(\Q) = E_B(\Q)_{\mathrm{tors}}$ is finite (for Mordell curves $Y^2 = X^3 + B$, of order dividing~$6$~\cite{Silverman2009}, Exercise~10.19) and of bounded naive height, so checking finitely many torsion candidates decides solvability directly.
+
+\subsection{Interleaved Semidecision Race (No Transcendental Arithmetic)}
+
+To avoid testing $L(E_B, 1) \stackrel{?}{=} 0$ directly, \texttt{KhawwamNonzeroRace.lean} implements an interleaved two-branch race (\texttt{raceDecide}):
+\begin{enumerate}
+  \item \textbf{Branch~1 (positive witness search):} Enumerate $\Qpos^2$ via \texttt{Encodable} and test $x^3 + y^2 = n$ (resp.\ $x^3 + y^3 = n$) at stage $k$. By Proposition~\ref{prop:reach}, if $\operatorname{rank} E_B(\Q) \ge 1$, Branch~1 terminates with an explicit witness $(x, y) \in \Qpos^2$.
+  \item \textbf{Branch~2 (analytic rank-zero certification):} Under weak BSD (\texttt{OAI.\allowbreak NumberTheory.\allowbreak BSD.\allowbreak RADCOM.\allowbreak main}),
+  \[
+    \operatorname{rank} E_B(\Q) = 0 \iff L(E_B, 1) \neq 0.
+  \]
+  To certify $L(E_B, 1) \neq 0$ using purely rational arithmetic, \texttt{KhawwamAbel.lean} splits the modular Mellin integral asymmetrically at
+  \[
+    x_k := 2 \log\!\left(1 + \frac{1}{m_k}\right), \qquad m_k := \left\lfloor \frac{D(k+2)}{18} \right\rfloor + 1,
+  \]
+  where $D \ge N(E_B)$ is an upper bound on the conductor $N(E_B)$. Then:
+  \begin{itemize}
+    \item $q_k := e^{-x_k} = \left(\frac{m_k}{m_k + 1}\right)^2 \in \Q$ is exact rational, eliminating transcendental arithmetic from the main partial sum $F_a(q_k) = \sum_{j \ge 1} \frac{a_j}{j} q_k^j$;
+    \item the dual argument $u_k = \exp\!\bigl(-4\pi^2 / (N x_k)\bigr)$ satisfies $u_k \le 2^{-(k+2)}$ uniformly for all $0 < N \le D$, so for any factor $w \in \C$ with $\|w\| \le 1$ (the assumption of \texttt{Split} in \texttt{KhawwamAbel.lean}), $|w \cdot F_a(u_k)| \le 4 u_k \le 2^{-k}$, independent of $w$ and the exact conductor $N$.
+  \end{itemize}
+  When $L(E_B, 1) \neq 0$, increasing $k$ eventually yields a rational partial sum strictly exceeding the proved tail plus dual error radius ($2 \cdot 2^{-k}$), certifying $L(E_B, 1) \neq 0$, hence $\operatorname{rank} E_B(\Q) = 0$, and triggering the finite torsion check.
+\end{enumerate}
+
+\begin{remark}[What December~2026 actually adds]
+Every Mordell curve $E_B : Y^2 = X^3 + B$ has complex multiplication by $\Z[\omega]$. Therefore the soundness direction $L(E_B, 1) \neq 0 \implies E_B(\Q)$ finite was already known unconditionally by \textbf{Coates and Wiles (1977)}~\cite{CoatesWiles1977} (and in general for modular elliptic curves by Gross--Zagier~\cite{GrossZagier1986} and Kolyvagin~\cite{Kolyvagin1990}, with Rubin~\cite{Rubin1987} for CM curves, which also covered analytic rank~$1$). The single missing ingredient needed to guarantee \emph{termination} of \texttt{raceDecide} was the converse direction $L(E_B, 1) = 0 \implies \operatorname{rank} E_B(\Q) \ge 1$ (specifically ruling out curves of analytic rank $\ge 2$ and algebraic rank~$0$). That converse is what OpenAI's weak BSD theorem~\cite{OpenAIBSD2026} supplies.
+\end{remark}
+
+To compute a conductor bound $N(E_B) \mid \mathtt{broadBound}(B)$ inside the upstream modularity framework, \texttt{KhawwamEuler.lean} implements the local Ogg exponents for sixth-power-free $b$ following Voutier--Yabuta~\cite{VoutierYabuta2016} (Tables~1--3), while \texttt{KhawwamMartin.lean} and \texttt{KhawwamLevel.lean} establish the sharp prime-power cap
+\[
+  v_2(N) \le 8, \qquad v_3(N) \le 5, \qquad v_p(N) \le 2 \quad (p \ge 5)
+\]
+by specializing Kimball Martin's~\cite{Martin2024} Proposition~2.1 $\Rightarrow$ Corollary~2.2 ($d=1$) to rational Mordell curves (\texttt{prop21\_for\_mordell}).
+
+\begin{theorem}[Correctness of the Lean decision procedures]
+\label{thm:main}
+In \texttt{KhawwamBSD.lean}, the functions $\mathtt{answer26}, \mathtt{answer27} : (n : \Q) \to (0 < n) \to \mathrm{Bool}$ satisfy, for every $n \in \Qpos$,
+\begin{align*}
+  \mathtt{answer26}(n) = \mathrm{true} &\iff \exists\, x, y \in \Qpos,\; x^3 + y^2 = n, \\
+  \mathtt{answer27}(n) = \mathrm{true} &\iff \exists\, x, y \in \Qpos,\; x^3 + y^3 = n.
+\end{align*}
+The companion functions \texttt{integrated26} and \texttt{integrated27} return tagged decisions of types \texttt{CubeSquareDecision~n} and \texttt{TwoCubesDecision~n} whose \texttt{.yes} branch carries an explicit rational witness $(x, y) \in \Qpos^2$.
+\end{theorem}
+
+\begin{remark}[Computability and trust boundary]
+Two points about Theorem~\ref{thm:main} deserve explicit notice:
+\begin{enumerate}
+  \item \emph{Computability is a compiler fact, not an internal theorem.} The equivalence $\mathtt{answer26}(n) = \mathrm{true} \iff \exists x, y \in \Qpos, \dots$ could be inhabited classically by any noncomputable Boolean function. What establishes algorithmic computability is that Lean compiles \texttt{answer26}, \texttt{answer27}, and all 20 runtime-path modules without the \texttt{noncomputable} marker, using \texttt{OAI.NumberTheory.BSD.RADCOM.main} purely in \texttt{Prop} to justify termination of \texttt{Nat.find}. No internal \texttt{ComputablePred} theorem (as requested by \emph{Oldest Open} RULES~\S4) has yet been proved.
+  \item \emph{Minimal statement trust.} Because the final statements of \texttt{answer26\_correct} and \texttt{answer27\_correct} mention \emph{only} rational numbers ($\Q$), no reader needs to inspect or trust upstream's Lean definition of $L(E, s)$ or \texttt{MainStatement}: whatever internal definitions upstream used, Lean's kernel verified the elementary Diophantine equivalence over $\Q$. What remains in the trusted base is the Lean~4.34.1 toolchain, build integrity, and the compiler's computability check.
+\end{enumerate}
+\end{remark}
+
+\section{Lean 4 Formalization and Machine Verification}
+
+\subsection{Repository and Pinned Dependencies}
+
+The formalization lives in \texttt{al-khawwam-lean} (81 local \texttt{.lean} files; \url{https://github.com/jacobalansussman/al-khawwam-lean}), pinned against:
+\begin{itemize}
+  \item \textbf{Lean:} \texttt{leanprover/lean4:v4.34.1}\\ (commit \texttt{5045d0056413266e57c625dcd7c365b10e377c52});
+  \item \textbf{Mathlib:} commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612};
+  \item \textbf{Upstream BSD \& modularity:} \texttt{openai/math}\\ commit \texttt{82134501e62799757b9ca899d24403885c3dd1bf}\\ (\texttt{OAI.\allowbreak NumberTheory.\allowbreak RankCircuits.\allowbreak LT.\allowbreak Coda}, \texttt{OAI.\allowbreak NumberTheory.\allowbreak BSD.\allowbreak RADCOM}, and \texttt{OAI.\allowbreak NumberTheory.\allowbreak BSD.\allowbreak WeakBSD}; $23{,}636$ Lake build jobs).
+\end{itemize}
+
+The final entry points in \texttt{KhawwamBSD.lean} are:
+\begin{lstlisting}
+def answer26 (n : ℚ) (hn : 0 < n) : Bool :=
+  cubeYes (integrated26 OAI.NumberTheory.BSD.RADCOM.main n hn)
+
+def answer27 (n : ℚ) (hn : 0 < n) : Bool :=
+  twoYes (integrated27 OAI.NumberTheory.BSD.RADCOM.main n hn)
+
+theorem answer26_correct (n : ℚ) (hn : 0 < n) :
+    answer26 n hn = true ↔ ∃ x y : ℚ, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 2 = n
+
+theorem answer27_correct (n : ℚ) (hn : 0 < n) :
+    answer27 n hn = true ↔ ∃ x y : ℚ, 0 < x ∧ 0 < y ∧ x ^ 3 + y ^ 3 = n
+\end{lstlisting}
+
+\subsection{Verification Status, Audits, and Current Limits}
+
+Table~\ref{tab:verify} summarizes the verification checks performed so far. Static scans across all local \texttt{.lean} files show zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{native\_decide}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}p{4.6cm} p{2.5cm} p{7.3cm}@{}}
+\toprule
+Verification gate & Status & Outcome / Notes \\
+\midrule
+Upstream \texttt{WeakBSD} / \texttt{RADCOM} build & \textbf{Passed} & $23{,}636$ Lake jobs compiled under Lean \texttt{v4.34.1} (\texttt{EXIT 0}); \texttt{lake env leanchecker OAI.NumberTheory.BSD.WeakBSD} exited \texttt{0}. \\
+Local integration build (\texttt{KhawwamIntegrated}, \texttt{KhawwamBSD}, \texttt{FinalIntegrationAudit}) & \textbf{Passed (exact committed sources)} & All 72 exact, unmodified committed \texttt{.lean} modules (69 local modules from \texttt{plan.json} excluding duplicate \texttt{Martin21}, plus the 3 integration/audit files; 100\% matching \texttt{SOURCE\_SHA256SUMS}) compiled with \texttt{EXIT 0} in 647.1\,s under Lean \texttt{v4.34.1} on Linux (\texttt{vm.max\_map\_count = 1048576}), with zero \texttt{module}-mode edits. \\
+Axiom audit (\texttt{\#print axioms}) & \textbf{Passed} & \texttt{weakBSD}, \texttt{RADCOM.main}, \texttt{modularity}, \texttt{atlas\_input}, \texttt{answer26\_correct}, \texttt{answer27\_correct}: \texttt{[propext, Classical.choice, Quot.sound]} only. \\
+End-to-end execution (\texttt{\#eval} / native run) & \textbf{Not yet run} & \texttt{FinalIntegrationSmoke.lean} loads without mmap failure on a Linux host with \texttt{vm.max\_map\_count = 1048576}, but each stage $k$ evaluates the $O(D)$ Mellin probe before reaching the witness index, making bytecode \texttt{\#eval} slow even on $n = 3/8$. No running-time bound is proved. \\
+Independent reading audit (Claude) & \textbf{Done (reading only)} & The two final statements match Problems~26 and~27 and carry no hidden hypotheses; \texttt{RADCOM.main} is the one upstream theorem the final definitions take as an argument, and upstream modularity enters through \texttt{atlas\_input}; none of the 20 runtime-path files uses \texttt{noncomputable}; the 151 vendored upstream files are byte-identical to \texttt{openai/math@82134501}. The audit read the sources, hashes, and logs; it did not rebuild them. \\
+\bottomrule
+\end{tabular}
+\caption{Verification gates and current limits for \texttt{al-khawwam-lean} and upstream BSD.}
+\label{tab:verify}
+\end{table}
+
+\section{Conclusion}
+
+Seven and a half centuries after Ibn al-Khaww\={a}m closed \emph{al-Faw\={a}\hamza id al-Bah\={a}\hamza iyya} by remarking that ``whoever has the power to reach them has a power we do not possess,'' the final two entries of his thirty-three-problem list---dividing a given positive rational into a cube plus a square (\#26) or into two cubes (\#27)---have been bridged in Lean~4 to OpenAI's December~2026 formalization of the weak Birch and Swinnerton-Dyer conjecture. Subject to independent peer review of the upstream BSD proof and independent reproduction of \texttt{al-khawwam-lean}, all thirty-three problems from Ibn al-Khaww\={a}m's 1277~CE chapter are resolved.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

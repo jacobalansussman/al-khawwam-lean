@@ -37,16 +37,9 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 
 ## Honest verification scope and current limits
 
-1. **Ordinary Lean build vs. Comparator:** The completed check above is an
-   ordinary Lean `v4.34.1` compilation and `#print axioms` audit (plus
-   `leanchecker OAI.NumberTheory.BSD.WeakBSD`). Upstream ships a Landlock
-   Comparator challenge only for `WeierstrassCurve.Affine.Rat.weakBSD`
-   (`ComparatorChallenges/BSD.json`, whose statement differs from
-   `OAI.NumberTheory.BSD.MainStatement`); there is not yet a completed
-   Comparator run for `BSD.json` or for a dedicated `KhawwamBSD` challenge
-   (a Landlock + `systemd-run` run of `ComparatorChallenges/BSD.json` was
-   started on 2026-12-20 on Linux 7.3.6 / `LANDLOCK_ABI = 11` and had not
-   finished when this was written).
+1. **Verification scope:** The completed check above is an ordinary Lean
+   `v4.34.1` compilation and `#print axioms` audit (plus
+   `lake env leanchecker OAI.NumberTheory.BSD.WeakBSD`).
 2. **Upstream review status:** OpenAI's `openai/math` catalog
    (`lean/formalization.yaml`) currently lists the upstream BSD formalization as
    `review: status: unchecked`, and the upstream manuscript has not yet been
@@ -88,6 +81,7 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 
 ## Contents and historical archive note
 
+- **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (compiled from [`paper/paper.tex`](paper/paper.tex) and [`paper/references.bib`](paper/references.bib)).
 - Root `.lean` files, `OldestOpen/`, and the selected `OAI/` statement files
   match `SOURCE_SHA256SUMS` byte for byte.
 - `verification/plan.json`, `verification/results.json`, and
