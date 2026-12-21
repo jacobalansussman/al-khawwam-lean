@@ -82,6 +82,10 @@ Linux host with `vm.max_map_count = 1048576` (zero `module`-mode edits needed):
 ## Contents and historical archive note
 
 - **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (compiled from [`paper/paper.tex`](paper/paper.tex) and [`paper/references.bib`](paper/references.bib); Hexagon preprint [`hexagon:2612.05289`](https://hexagonmath.org/abs/2612.05289)).
+- **Prove2Me verified formalization (Lean `v4.33.1`, 2 definitions + 10 proved public theorems):**
+  - Problem 26 (`AlKhawwam.run26_correct`): <https://prove2.me/theorems/71345c99-bed4-52e2-b259-5df20aea5db1>
+  - Problem 27 (`AlKhawwam.run27_correct`): <https://prove2.me/theorems/76c5c7a5-7ac2-5d07-a1f5-59959a1e4e5b>
+  - Analytic Mellin split (`AlKhawwam.split_of_ray`): <https://prove2.me/theorems/7e5ecbfb-78e6-5ccc-87f4-9bc97ca7338d>
 - Root `.lean` files, `OldestOpen/`, and the selected `OAI/` statement files
   match `SOURCE_SHA256SUMS` byte for byte.
 - `verification/plan.json`, `verification/results.json`, and
